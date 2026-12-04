@@ -23,3 +23,5 @@
 <img src="images/development-evidence.png" alt="开发与测试证据" width="460">
 
 <img src="images/inspect-threat.png" alt="查验威胁" width="460">
+
+- [网页版游戏源码与运行说明](source/README.md)

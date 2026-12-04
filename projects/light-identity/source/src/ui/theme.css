@@ -1,0 +1,126 @@
+/* Night theme: shared surfaces and readable occupation accents. */
+:root {
+  color-scheme:dark;
+  color:#e7e9e6;
+  background:#101214;
+  --ink:#e7e9e6;
+  --paper:#1c2024;
+  --line:#373e43;
+  --muted:#a5afb2;
+  --green:#87c4a4;
+  --red:#ee8984;
+  --blue:#82bddd;
+  --yellow:#dfbb6d;
+}
+.topbar { background:#14171a; }
+button:hover:not(:disabled) { background:#2b333a; }
+.panel,.hand-panel,.playing-card,.detail-card,.modal { background:var(--paper); border-color:var(--line); }
+.playing-card,.detail-card { border-top-color:var(--card-color); }
+.board-viewport {
+  background-color:#15191c;
+  background-image:radial-gradient(#3b4448 .8px,transparent .8px);
+  border-color:var(--line);
+}
+.board-cell { background:#23292d; border-color:#475258; }
+.board-cell.archive { background:#161b1e; }
+.board-cell.legal { outline:2px solid #dfbb6d; box-shadow:0 0 15px #dfbb6d35; }
+.board-cell.protected { background:#223a40; border-color:var(--blue); }
+.board-cell.green .occupation-icon,.cell-color.green { color:var(--green); }
+.board-cell.red .occupation-icon,.cell-color.red { color:var(--red); }
+.board-cell.blue .occupation-icon,.cell-color.blue { color:var(--blue); }
+.board-cell.yellow .occupation-icon,.cell-color.yellow { color:var(--yellow); }
+.mini-art,.card-portrait { background:linear-gradient(130deg,#2b3536,#20282e); }
+.identity.unknown,.leave-label,.full-description,.modal p,.muted,.seed-label,.fifo-note,
+.eyebrow,.brand small,.zone-heading small,.instruction,.footer,.test-note { color:var(--muted); }
+.identity.safe { color:var(--green); }
+.identity.threat,.danger { color:var(--red); }
+.clue { color:var(--yellow); }
+.clue.zero { color:var(--muted); }
+.primary,.draw-pile,.brand-mark { background:#355c4d; color:#f4f7f5; }
+.primary:hover:not(:disabled),.draw-pile:hover:not(:disabled) { background:#436f5e; }
+.discard-pile,.rule-callout { background:#302a20; color:var(--yellow); border-color:#665536; }
+.keyword,.title-tags span,.zone-heading b,.growth-options button { background:#283137; }
+.modal-backdrop { background:#050709c9; }
+.title-grid span { background:#21292c; border-color:var(--line); color:var(--green); }
+.title-grid .title-person { background:#355c4d; color:#e7e9e6; }
+.title-copy em { color:var(--green); }
+.seed-input input { background:#1c2024; color:var(--ink); border-color:var(--line); }
+.instruction.choosing { background:#302a20; color:var(--yellow); }
+.field-slots span { border-color:var(--line); color:var(--muted); }
+.field-cards { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.field-cards .playing-card { width:100%; min-height:140px; }
+.field-cards .playing-card.selected,.selected-cell { outline:2px solid var(--yellow); }
+.hand-cards { flex-wrap:wrap; }
+.keyword-tooltip { background:#303a42; }
+.instruction button { color:var(--yellow); }
+
+/* Neutral chrome; profession color is reserved for cards and their symbols. */
+:root { --ui-accent:#cbd5df; }
+.primary,.draw-pile,.brand-mark { background:#303b46; color:#f2f5f8; border-color:#687989; }
+.primary:hover:not(:disabled),.draw-pile:hover:not(:disabled) { background:#3c4c5b; }
+.discard-pile { background:#22292f; border-color:#55616c; color:#cbd5df; }
+.board-cell.legal,.playing-card.legal-card { outline:2px solid #cbd5df; box-shadow:0 0 12px #cbd5df20; }
+.board-cell.selected-cell,.playing-card.selected { outline:3px solid #eef4fb; }
+.instruction.choosing { background:#28333e; color:#e0e8ef; }
+.instruction button { color:#e0e8ef; }
+.clue { color:#e3eaf1; }
+.big-score { color:#e3eaf1; }
+.rule-token { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; min-width:20px; padding:2px; color:var(--card-color,#d1dbe5); }
+.rule-token .line-icon { width:18px; height:18px; }
+.rule-token[data-keyword] { cursor:pointer; border-radius:4px; background:#303b46; margin:1px; }
+.rule-token[data-keyword]:hover,.rule-token:focus-visible { outline:1px solid #cbd5df; }
+.keyword-explanation { margin-top:12px; padding:10px; border:1px solid #53616e; border-radius:6px; background:#252f38; }
+.note-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; color:#aab5bf; font-size:11px; }
+.note-tools button { padding:5px 9px; }
+.note-tools .active { background:#384958; outline:1px solid #d1dbe5; }
+.guess-note { position:absolute; right:2px; bottom:2px; padding:1px 3px; background:#36424d; color:#f1f4f7; font-size:8px; border-radius:3px; }
+
+.board-cell.legal { background:#2a3540; border-color:#bdcbd8; }
+.playing-card:hover:not(:disabled) { background:#252d35; }
+.playing-card.selected,.playing-card.legal-card { border-color:#cbd5df; box-shadow:0 0 0 2px #cbd5df45; }
+button:focus-visible { outline-color:#cbd5df; }
+
+/* 未开放入口：由外层承接悬停提示，按钮不接收点击。 */
+.locked-entries { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.locked-entry { display:inline-flex; cursor:not-allowed; }
+button.locked:disabled { color:#b9bec3; background:#30353a; border-color:#626970; opacity:1; box-shadow:none; pointer-events:none; }
+.locked-entry:focus-visible { outline:2px solid #b9bec3; outline-offset:3px; border-radius:4px; }
+.locked-hint { color:#a5afb2; }
+
+/* Meta progression: night-blue cards with gold selection accents. */
+.meta-panel { position:relative; width:min(640px,calc(100vw - 32px)); max-height:85vh; overflow-y:auto; background:#19232e; border:1px solid var(--line); border-radius:12px; padding:28px; }
+.meta-panel h2 { padding-right:36px; color:var(--yellow); }
+.meta-panel .close { position:absolute; top:12px; right:12px; color:var(--muted); background:#222e3a; border:1px solid var(--line); border-radius:6px; }
+.meta-rows { display:grid; gap:10px; }
+.meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; width:100%; padding:14px; text-align:left; border:1px solid var(--line); border-radius:8px; background:#202c38; color:var(--ink); }
+.meta-row span { flex:1 1 220px; color:var(--muted); }
+.meta-row b { color:var(--yellow); font-size:12px; }
+.meta-row.locked:disabled { background:#262d35; color:var(--muted); border-color:var(--line); opacity:.65; cursor:not-allowed; pointer-events:auto; }
+.meta-row.locked b { color:var(--muted); }
+.meta-row.active { border-color:var(--yellow); box-shadow:inset 0 0 0 1px var(--yellow); background:#303343; }
+.meta-row:focus-visible,.meta-panel .close:focus-visible { outline:2px solid var(--yellow); outline-offset:3px; }
+
+/* ── 白天面板（面试版 v2）── */
+.day-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.day-btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#262d35;color:var(--text);cursor:pointer;font-size:13px;}
+.day-btn:disabled{opacity:.45;cursor:not-allowed;}
+.day-row{display:flex;gap:8px;margin:8px 0;}
+.event-card{min-width:180px;max-width:260px;}
+.event-region{font-size:11px;color:#e0a23f;text-transform:uppercase;letter-spacing:.06em;}
+.event-desc{font-size:12px;color:var(--muted);line-height:1.35;}
+.event-cost{font-size:11px;color:var(--muted);align-self:flex-end;}
+.owned{color:#7ec97e;font-size:11px;}
+/* ── 白天面板白色主题 ── */
+.day-modal.light{background:#faf7f0;color:#201c16;border-color:#e6dcc8;box-shadow:0 18px 60px rgba(0,0,0,.45);}
+.day-modal.light h2,.day-modal.light h3,.day-modal.light .eyebrow{color:#3a3126;}
+.day-modal.light .muted{color:#7a7164;}
+.day-modal.light .day-btn{background:#ffffff;border-color:#d8cdb8;color:#2a241c;box-shadow:0 1px 0 rgba(0,0,0,.04);}
+.day-modal.light .day-btn:not(:disabled):hover{border-color:#b9a887;background:#fffdf8;}
+.day-modal.light .day-btn:disabled{opacity:.4;}
+.day-modal.light .event-desc,.day-modal.light .event-cost{color:#6f675a;}
+.day-modal.light .event-region{color:#a06a1e;}
+.day-modal.light .primary{background:#2a241c;color:#faf7f0;}
+
+.arch-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;font-size:11px;background:#3b2f23;color:#e8c98a;border:1px solid #7a5c33;}
+.event-grid .arch-tag{margin:2px 0 0;align-self:start;}
+.owned{display:inline-block;margin-left:6px;font-size:11px;color:#8a7a5f;}

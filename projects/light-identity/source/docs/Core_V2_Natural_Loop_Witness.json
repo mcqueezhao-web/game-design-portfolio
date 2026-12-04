@@ -1,0 +1,2947 @@
+{
+  "seed": 4,
+  "engineHash": "c6f1a153483c3a3641e9350773c604447e273fd847c8956148a8efcf05e9e1ea",
+  "prefix": [
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-0"
+    },
+    {
+      "type": "play",
+      "cardId": "card-4"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-0"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-2"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-2"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-0"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-2"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-1"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-2"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-0"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-3"
+    },
+    {
+      "type": "continue"
+    },
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-0"
+    },
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "target",
+      "targetId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "card-4"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-1"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-1"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-4-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-4"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-4-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-3"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-2"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-3"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-4-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-4-0"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-4"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-0"
+    },
+    {
+      "type": "play",
+      "cardId": "card-4"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-1-0"
+    },
+    {
+      "type": "play",
+      "cardId": "card-1"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-2"
+    },
+    {
+      "type": "play",
+      "cardId": "card-3"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-1"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "continue"
+    },
+    {
+      "type": "advanceOpening"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-4"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-4"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-2-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-9"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-4"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-3-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-10"
+    },
+    {
+      "type": "target",
+      "targetId": "card-4"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-3"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-2"
+    },
+    {
+      "type": "target",
+      "targetId": "cell-0-0"
+    },
+    {
+      "type": "endRound"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-1"
+    },
+    {
+      "type": "discard",
+      "cardId": "card-10"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-7"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-1"
+    },
+    {
+      "type": "play",
+      "cardId": "card-6"
+    },
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-1"
+    }
+  ],
+  "cycle": [
+    {
+      "type": "play",
+      "cardId": "card-5"
+    },
+    {
+      "type": "play",
+      "cardId": "card-8"
+    },
+    {
+      "type": "target",
+      "targetId": "card-1"
+    }
+  ],
+  "gain": 10,
+  "night": 3,
+  "round": 4,
+  "cycleState": {
+    "presentation": true,
+    "feedback": [],
+    "debugLog": [],
+    "schemaVersion": 2,
+    "dataVersion": "2026-10-15",
+    "catalogHash": "373c232a5054cb9d6ac3cb37a316b4573fb80b86f3b0623c7999af84606fb58a",
+    "expansions": [
+      "base"
+    ],
+    "seed": 4,
+    "rng": 2481884884,
+    "nextId": 11,
+    "night": 2,
+    "round": 4,
+    "health": 4,
+    "maxHealth": 6,
+    "maxRounds": 6,
+    "deckLimit": 10,
+    "totalScore": 27,
+    "score": 109,
+    "misKills": 0,
+    "kills": 0,
+    "draw": [],
+    "hand": [
+      "card-3",
+      "card-2",
+      "card-10",
+      "card-7",
+      "card-6",
+      "card-5"
+    ],
+    "discard": [
+      "card-1",
+      "card-8"
+    ],
+    "field": [
+      "card-9"
+    ],
+    "cards": {
+      "card-1": {
+        "id": "card-1",
+        "definitionId": "patrol",
+        "version": 1,
+        "resistance": 0
+      },
+      "card-2": {
+        "id": "card-2",
+        "definitionId": "detective",
+        "version": 1,
+        "resistance": 0
+      },
+      "card-3": {
+        "id": "card-3",
+        "definitionId": "survey",
+        "version": 1,
+        "resistance": 0
+      },
+      "card-5": {
+        "id": "card-5",
+        "definitionId": "logistics",
+        "version": 1,
+        "resistance": 0
+      },
+      "card-6": {
+        "id": "card-6",
+        "definitionId": "travelling-merchant",
+        "personId": "person-travelling-merchant",
+        "version": 1,
+        "identity": "safe",
+        "known": "safe",
+        "resistance": 0
+      },
+      "card-7": {
+        "id": "card-7",
+        "definitionId": "nomad",
+        "personId": "person-nomad",
+        "version": 1,
+        "identity": "safe",
+        "known": "safe",
+        "resistance": 0
+      },
+      "card-8": {
+        "id": "card-8",
+        "definitionId": "thief",
+        "personId": "person-thief",
+        "version": 1,
+        "identity": "safe",
+        "known": "safe",
+        "resistance": 0
+      },
+      "card-9": {
+        "id": "card-9",
+        "definitionId": "sister",
+        "personId": "person-sister",
+        "version": 2,
+        "identity": "safe",
+        "known": "safe"
+      },
+      "card-10": {
+        "id": "card-10",
+        "definitionId": "officer",
+        "personId": "person-officer",
+        "version": 1,
+        "identity": "safe",
+        "known": "safe"
+      }
+    },
+    "history": {
+      "person-assassin": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-soldier": {
+        "dead": false,
+        "exits": 1,
+        "missed": 2,
+        "tags": [
+          "驱逐"
+        ],
+        "stage": 1,
+        "nextStage": 2
+      },
+      "person-hunter": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-bodyguard": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-watch": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-warrior": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-butcher": {
+        "dead": false,
+        "exits": 1,
+        "missed": 0,
+        "tags": [
+          "保护"
+        ],
+        "stage": 2,
+        "nextStage": 2
+      },
+      "person-inquisitor": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-boss": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-bounty-hunter": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-protector": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-ronin": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-old-patrol": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-thief": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-porter": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-clockmaker": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-driver": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-banker": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-dispatcher": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-artisan": {
+        "dead": false,
+        "exits": 1,
+        "missed": 2,
+        "tags": [
+          "驱逐"
+        ],
+        "stage": 1,
+        "nextStage": 2
+      },
+      "person-merchant": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-third": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-entrepreneur": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-nomad": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-travelling-merchant": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-old-noble": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-ranger": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-oracle": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-diviner": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-tarot": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-assistant": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-cartographer": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-prophet": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-investigator": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-priest": {
+        "dead": false,
+        "exits": 1,
+        "missed": 2,
+        "tags": [
+          "驱逐"
+        ],
+        "stage": 1,
+        "nextStage": 2
+      },
+      "person-sister": {
+        "dead": false,
+        "exits": 1,
+        "missed": 1,
+        "tags": [
+          "保护"
+        ],
+        "stage": 2,
+        "nextStage": 2
+      },
+      "person-second": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-tamer": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-old-charlatan": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-judge": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-shepherd": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-villager": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-reporter": {
+        "dead": false,
+        "exits": 1,
+        "missed": 0,
+        "tags": [
+          "驱逐"
+        ],
+        "stage": 1,
+        "nextStage": 2
+      },
+      "person-councillor": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-gang-leader": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-officer": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-speaker": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-younger-sister": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-messenger": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-elder": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1,
+        "nextStage": 1
+      },
+      "person-constable": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      },
+      "person-old-gentleman": {
+        "dead": false,
+        "exits": 0,
+        "missed": 0,
+        "tags": [],
+        "stage": 1
+      }
+    },
+    "board": [
+      {
+        "id": "cell-0-0",
+        "x": 0,
+        "y": 0,
+        "personId": "person-warrior",
+        "identity": "threat",
+        "stage": 1,
+        "known": "threat",
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-1-0",
+        "x": 1,
+        "y": 0,
+        "personId": "person-porter",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-2-0",
+        "x": 2,
+        "y": 0,
+        "personId": "person-old-noble",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 1,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-3-0",
+        "x": 3,
+        "y": 0,
+        "personId": "person-councillor",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-4-0",
+        "x": 4,
+        "y": 0,
+        "personId": "person-old-charlatan",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-0-1",
+        "x": 0,
+        "y": 1,
+        "personId": "person-assassin",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": true,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-1-1",
+        "x": 1,
+        "y": 1,
+        "personId": "person-inquisitor",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": true,
+        "protected": false,
+        "resistance": 1,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-2-1",
+        "x": 2,
+        "y": 1,
+        "personId": "",
+        "identity": null,
+        "stage": 2,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": "招募",
+        "record": {
+          "personId": "person-sister",
+          "known": "safe",
+          "marked": false,
+          "protected": false,
+          "resistance": 0,
+          "stage": 2,
+          "reason": "招募"
+        }
+      },
+      {
+        "id": "cell-3-1",
+        "x": 3,
+        "y": 1,
+        "personId": "person-diviner",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-4-1",
+        "x": 4,
+        "y": 1,
+        "personId": "person-second",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-0-2",
+        "x": 0,
+        "y": 2,
+        "personId": "person-merchant",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-1-2",
+        "x": 1,
+        "y": 2,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-2-2",
+        "x": 2,
+        "y": 2,
+        "personId": "person-tarot",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-3-2",
+        "x": 3,
+        "y": 2,
+        "personId": "person-butcher",
+        "identity": "threat",
+        "stage": 2,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-4-2",
+        "x": 4,
+        "y": 2,
+        "personId": "person-dispatcher",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-0-3",
+        "x": 0,
+        "y": 3,
+        "personId": "person-prophet",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-1-3",
+        "x": 1,
+        "y": 3,
+        "personId": "person-third",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-2-3",
+        "x": 2,
+        "y": 3,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-3-3",
+        "x": 3,
+        "y": 3,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": "招募",
+        "record": {
+          "personId": "person-officer",
+          "known": "safe",
+          "marked": false,
+          "protected": false,
+          "resistance": 0,
+          "stage": 1,
+          "reason": "招募"
+        }
+      },
+      {
+        "id": "cell-4-3",
+        "x": 4,
+        "y": 3,
+        "personId": "person-old-patrol",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-0-4",
+        "x": 0,
+        "y": 4,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": "驱逐",
+        "record": {
+          "personId": "person-reporter",
+          "known": "threat",
+          "marked": false,
+          "protected": false,
+          "resistance": 0,
+          "stage": 1,
+          "reason": "驱逐"
+        }
+      },
+      {
+        "id": "cell-1-4",
+        "x": 1,
+        "y": 4,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-2-4",
+        "x": 2,
+        "y": 4,
+        "personId": "person-judge",
+        "identity": "threat",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-3-4",
+        "x": 3,
+        "y": 4,
+        "personId": "",
+        "identity": null,
+        "stage": 1,
+        "known": null,
+        "present": false,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      },
+      {
+        "id": "cell-4-4",
+        "x": 4,
+        "y": 4,
+        "personId": "person-cartographer",
+        "identity": "safe",
+        "stage": 1,
+        "known": null,
+        "present": true,
+        "marked": false,
+        "protected": false,
+        "resistance": 0,
+        "leaveReason": null
+      }
+    ],
+    "phase": {
+      "kind": "playing"
+    },
+    "clueMode": "neighbors8",
+    "log": [
+      "老巡警 → 持续风险 老巡警",
+      "调查警员 → 标记 神谕人",
+      "调查警员 → 标记 议员",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第4/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "警探 → 查验 工匠",
+      "工匠：威胁。",
+      "老巡警 → 持续风险 老巡警",
+      "老巡警 → 驱逐 神父",
+      "调查警员 → 标记 姊姊",
+      "调查警员 → 标记 信使",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第5/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "警探 → 查验 卫兵",
+      "卫兵：威胁。",
+      "老巡警 → 持续风险 老巡警",
+      "老巡警 → 驱逐 工匠",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第6/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "警探 → 查验 老巡警",
+      "老巡警：威胁。",
+      "老巡警 → 持续风险 老巡警",
+      "老巡警 → 驱逐 卫兵",
+      "保护安全：+7分，人物离场。",
+      "本夜结算：50分，存活。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "第2夜开始。威胁范围5–8人。",
+      "驯兽师登场 → 登场 驯兽师",
+      "驯兽师登场：登场：标记 1* 与自己相邻的角色。",
+      "驯兽师登场 → 标记 侦探",
+      "游牧人登场 → 登场 游牧人",
+      "游牧人登场：登场：将 1* 手牌与牌库中的 1* 牌交换。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "警探 → 查验 军官",
+      "军官：威胁。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "调查警员 → 标记 保镖",
+      "调查警员 → 标记 议员",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第2/6回合。",
+      "警探 → 查验 银行家",
+      "银行家：威胁。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "调查警员 → 标记 法官",
+      "调查警员 → 标记 议员",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第3/6回合。",
+      "警探 → 查验 游牧人",
+      "游牧人：安全。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "便衣警察 → 招募 游牧人",
+      "招募游牧人成功，+5分。",
+      "老神棍 → 持续风险 老神棍",
+      "老神棍 → 驯兽师获得抵抗1",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "调查警员 → 标记 企业家",
+      "调查警员 → 标记 长老",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第4/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "警探 → 查验 屠夫",
+      "屠夫：安全。",
+      "调查警员 → 标记 助手",
+      "调查警员 → 标记 银行家",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第5/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "警探 → 查验 长老",
+      "长老：安全。",
+      "调查警员 → 标记 护卫",
+      "调查警员 → 标记 驯兽师",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第6/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "警探 → 查验 盗贼",
+      "盗贼：安全。",
+      "便衣警察 → 招募 盗贼",
+      "招募盗贼成功，+5分。",
+      "老神棍 → 持续风险 老神棍",
+      "老神棍 → 侦探获得抵抗1",
+      "警卫 → 保护 屠夫",
+      "调查警员 → 标记 屠夫",
+      "调查警员 → 标记 军官",
+      "保护安全：+7分，人物离场。",
+      "夜末清点：仍有7名威胁在场，受到2点伤害。",
+      "本夜结算：-23分，存活。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "第3夜开始。威胁范围8–10人。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "警探 → 查验 记者",
+      "记者：威胁。",
+      "老巡警 → 持续风险 老巡警",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取2张（本时段第5次抽牌事件）。",
+      "抽牌阶段 → 抽取2张（本时段第6次抽牌事件）。",
+      "警探 → 查验 姊姊",
+      "姊姊：安全。",
+      "老巡警 → 持续风险 老巡警",
+      "老巡警 → 驱逐 记者",
+      "老贵族 → 持续风险 老贵族",
+      "老贵族 → 随机弃置 调查警员",
+      "便衣警察 → 招募 姊姊",
+      "招募姊姊成功，+5分。",
+      "老神棍 → 持续风险 老神棍",
+      "老神棍 → 老贵族获得抵抗1",
+      "抽牌阶段 → 抽取1张（本时段第7次抽牌事件）。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取1张（本时段第8次抽牌事件）。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第2/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "警探 → 查验 军官",
+      "军官：安全。",
+      "老巡警 → 持续风险 老巡警",
+      "姊姊进入站场区。",
+      "抽牌阶段 → 抽取2张（本时段第3次抽牌事件）。",
+      "姊姊：+5分。",
+      "便衣警察 → 招募 军官",
+      "招募军官成功，+5分。",
+      "老神棍 → 持续风险 老神棍",
+      "老神棍 → 审判官获得抵抗1",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第5次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第3/6回合。",
+      "抽牌阶段 → 抽取2张（本时段第2次抽牌事件）。",
+      "姊姊：+5分。",
+      "军官 → 驱逐 便衣警察",
+      "便衣警察已驱逐。",
+      "老贵族 → 持续风险 老贵族",
+      "老贵族 → 随机弃置 警探",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取2张（本时段第3次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第4次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第5次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取2张（本时段第6次抽牌事件）。",
+      "姊姊：+5分。",
+      "警探 → 查验 武士",
+      "武士：威胁。",
+      "老巡警 → 持续风险 老巡警",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取3张（本时段第1次抽牌事件）。",
+      "钟声响起，第4/6回合。",
+      "抽牌阶段 → 抽取1张（本时段第2次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第3次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取2张（本时段第4次抽牌事件）。",
+      "姊姊：+5分。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取2张（本时段第5次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第6次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取1张（本时段第7次抽牌事件）。",
+      "姊姊：+5分。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取2张（本时段第8次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取2张（本时段第9次抽牌事件）。",
+      "姊姊：+5分。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取1张（本时段第10次抽牌事件）。",
+      "姊姊：+5分。",
+      "抽牌阶段 → 抽取2张（本时段第11次抽牌事件）。",
+      "姊姊：+5分。",
+      "候班队列按FIFO回库，不洗牌。",
+      "抽牌阶段 → 抽取2张（本时段第12次抽牌事件）。",
+      "姊姊：+5分。"
+    ],
+    "results": [
+      {
+        "night": 1,
+        "score": 50,
+        "target": null,
+        "passed": true,
+        "lines": [
+          {
+            "label": "本夜行动得分",
+            "amount": 7
+          },
+          {
+            "label": "保护结算",
+            "amount": 7
+          },
+          {
+            "label": "活动威胁生还",
+            "amount": -24
+          },
+          {
+            "label": "剩余钟声",
+            "amount": 0
+          },
+          {
+            "label": "剩余生命",
+            "amount": 60
+          }
+        ]
+      },
+      {
+        "night": 2,
+        "score": -23,
+        "target": null,
+        "passed": true,
+        "lines": [
+          {
+            "label": "本夜行动得分",
+            "amount": 14
+          },
+          {
+            "label": "保护结算",
+            "amount": 7
+          },
+          {
+            "label": "漏 Threat 7 人：受到 2 点伤害",
+            "amount": 0
+          },
+          {
+            "label": "活动威胁生还",
+            "amount": -84
+          },
+          {
+            "label": "剩余钟声",
+            "amount": 0
+          },
+          {
+            "label": "剩余生命",
+            "amount": 40
+          }
+        ]
+      }
+    ],
+    "lastResult": null,
+    "commands": [
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-0"
+      },
+      {
+        "type": "play",
+        "cardId": "card-4"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-0"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-2"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-2"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-0"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-2"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-1"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-2"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-0"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-3"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-0"
+      },
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "target",
+        "targetId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "card-4"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-1"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-1"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-4-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-4"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-4-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-3"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-2"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-3"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-4-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-4-0"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-4"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-0"
+      },
+      {
+        "type": "play",
+        "cardId": "card-4"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-1-0"
+      },
+      {
+        "type": "play",
+        "cardId": "card-1"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-2"
+      },
+      {
+        "type": "play",
+        "cardId": "card-3"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-1"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "continue"
+      },
+      {
+        "type": "advanceOpening"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-4"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-4"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-2-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-9"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-4"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-3-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-10"
+      },
+      {
+        "type": "target",
+        "targetId": "card-4"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-3"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-2"
+      },
+      {
+        "type": "target",
+        "targetId": "cell-0-0"
+      },
+      {
+        "type": "endRound"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-1"
+      },
+      {
+        "type": "discard",
+        "cardId": "card-10"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-7"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-1"
+      },
+      {
+        "type": "play",
+        "cardId": "card-6"
+      },
+      {
+        "type": "play",
+        "cardId": "card-5"
+      },
+      {
+        "type": "play",
+        "cardId": "card-8"
+      },
+      {
+        "type": "target",
+        "targetId": "card-1"
+      }
+    ],
+    "tasks": [],
+    "resolving": null,
+    "usedField": {},
+    "guardRound": {},
+    "blocks": 0,
+    "lifecycleCommittedNight": 2,
+    "diagnostics": [
+      {
+        "night": 1,
+        "populationTarget": 11,
+        "threatTarget": 4,
+        "candidates": 52,
+        "locked": 0,
+        "dead": 0,
+        "averageWeight": 100,
+        "selected": [
+          {
+            "personId": "person-soldier",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-old-patrol",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-priest",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-sister",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-messenger",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-councillor",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-entrepreneur",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-travelling-merchant",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-oracle",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-old-charlatan",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-artisan",
+            "stage": 1,
+            "identity": "threat"
+          }
+        ]
+      },
+      {
+        "night": 2,
+        "populationTarget": 16,
+        "threatTarget": 7,
+        "candidates": 51,
+        "locked": 1,
+        "dead": 0,
+        "averageWeight": 107.84313725490196,
+        "selected": [
+          {
+            "personId": "person-warrior",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-protector",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-bodyguard",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-assistant",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-old-charlatan",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-tamer",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-councillor",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-judge",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-elder",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-thief",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-entrepreneur",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-banker",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-nomad",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-investigator",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-butcher",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-officer",
+            "stage": 1,
+            "identity": "threat"
+          }
+        ]
+      },
+      {
+        "night": 3,
+        "populationTarget": 21,
+        "threatTarget": 10,
+        "candidates": 49,
+        "locked": 3,
+        "dead": 0,
+        "averageWeight": 113.46938775510205,
+        "selected": [
+          {
+            "personId": "person-old-patrol",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-inquisitor",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-warrior",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-assassin",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-old-charlatan",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-diviner",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-sister",
+            "stage": 2,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-cartographer",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-councillor",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-reporter",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-officer",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-judge",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-porter",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-third",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-dispatcher",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-old-noble",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-butcher",
+            "stage": 2,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-tarot",
+            "stage": 1,
+            "identity": "safe"
+          },
+          {
+            "personId": "person-merchant",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-prophet",
+            "stage": 1,
+            "identity": "threat"
+          },
+          {
+            "personId": "person-second",
+            "stage": 1,
+            "identity": "safe"
+          }
+        ]
+      }
+    ],
+    "effectSource": "姊姊",
+    "triggerCounts": {
+      "2:2:card-9:draw": 3,
+      "2:3:card-9:draw": 5,
+      "2:4:card-9:draw": 11
+    },
+    "drawEvents": 12,
+    "lastPlayedColor": "yellow",
+    "nightProtection": 0,
+    "pendingDrawBonus": 0
+  },
+  "qualification": "Standard newRun and legal dispatch only; public-information targeted search. Repeat verified twice. No added cards or state edits."
+}

@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-02T12:34:07.531Z",
+  "source": [
+    "dist/src/config/rules.js",
+    "dist/src/config/lifecycle.js"
+  ],
+  "rules": {
+    "scoreGateEnabled": false,
+    "scoringEnabled": false,
+    "deckLimitEnabled": false,
+    "copiesPerProfession": 1,
+    "initial": {
+      "health": 6,
+      "maxHealth": 6,
+      "maxRounds": 6,
+      "drawPerRound": 3,
+      "deckLimit": 10
+    },
+    "deckMinSize": 5,
+    "deckColorMin": 2,
+    "clueMode": "neighbors8",
+    "initialCluesByNight": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "initialClues": 2,
+    "initialCluesNonAdjacent": true,
+    "misKillLimit": null,
+    "leakPerThreat": 1,
+    "clearHeal": 1,
+    "nights": [
+      {
+        "name": "第一夜 · 村口封锁",
+        "columns": 4,
+        "rows": 5,
+        "rounds": 6,
+        "peopleMin": 11,
+        "peopleMax": 13,
+        "threatMin": 2,
+        "threatMax": 3,
+        "colorMin": {
+          "red": 2,
+          "green": 2,
+          "blue": 2,
+          "yellow": 2
+        },
+        "targetScore": null,
+        "boon": null
+      },
+      {
+        "name": "第二夜 · 街区追踪",
+        "columns": 5,
+        "rows": 5,
+        "rounds": 6,
+        "peopleMin": 14,
+        "peopleMax": 17,
+        "threatMin": 3,
+        "threatMax": 4,
+        "colorMin": {
+          "red": 2,
+          "green": 2,
+          "blue": 2,
+          "yellow": 2
+        },
+        "targetScore": null,
+        "boon": null
+      },
+      {
+        "name": "第三夜 · 雾中排查",
+        "columns": 6,
+        "rows": 5,
+        "rounds": 6,
+        "peopleMin": 18,
+        "peopleMax": 21,
+        "threatMin": 4,
+        "threatMax": 5,
+        "colorMin": {
+          "red": 2,
+          "green": 2,
+          "blue": 2,
+          "yellow": 2
+        },
+        "targetScore": null,
+        "boon": null
+      },
+      {
+        "name": "第四夜 · 封锁扩大",
+        "columns": 6,
+        "rows": 6,
+        "rounds": 6,
+        "peopleMin": 25,
+        "peopleMax": 30,
+        "threatMin": 6,
+        "threatMax": 7,
+        "colorMin": {
+          "red": 2,
+          "green": 2,
+          "blue": 2,
+          "yellow": 2
+        },
+        "targetScore": null,
+        "boon": null
+      },
+      {
+        "name": "第五夜 · 最后长夜",
+        "columns": 7,
+        "rows": 6,
+        "rounds": 6,
+        "peopleMin": 30,
+        "peopleMax": 36,
+        "threatMin": 7,
+        "threatMax": 9,
+        "colorMin": {
+          "red": 2,
+          "green": 2,
+          "blue": 2,
+          "yellow": 2
+        },
+        "targetScore": null,
+        "boon": null
+      }
+    ],
+    "score": {
+      "killThreat": 22,
+      "killSafe": -10,
+      "recruitSafe": 7,
+      "recruitThreat": -6,
+      "protectSafe": 7,
+      "protectThreat": -6,
+      "survivingThreat": -12,
+      "remainingRound": 20,
+      "remainingRoundMaxShare": 0.15,
+      "remainingHealth": 10,
+      "clear": 0
+    },
+    "returnWeight": {
+      "baseWeight": 100,
+      "returnWeight": 200,
+      "absenceIncrement": 40,
+      "maxWeight": 320,
+      "compensateBase": false,
+      "resetCompensationOnSpawn": false,
+      "eligibilitySnapshot": "night-start",
+      "growthOnBoardDeparture": false,
+      "growthOnDeckExpel": true,
+      "deckExpelZones": [
+        "hand",
+        "discard"
+      ],
+      "stageCap": 3,
+      "killLocksTemplate": true,
+      "killResetsTemplateStage": true
+    }
+  },
+  "lifecycleRules": {
+    "baseWeight": 100,
+    "returnWeight": 200,
+    "absenceIncrement": 40,
+    "maxWeight": 320,
+    "compensateBase": false,
+    "resetCompensationOnSpawn": false,
+    "eligibilitySnapshot": "night-start",
+    "growthOnBoardDeparture": false,
+    "growthOnDeckExpel": true,
+    "deckExpelZones": [
+      "hand",
+      "discard"
+    ],
+    "stageCap": 3,
+    "killLocksTemplate": true,
+    "killResetsTemplateStage": true
+  }
+}

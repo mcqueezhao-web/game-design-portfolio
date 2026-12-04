@@ -5,3 +5,6 @@ Thumbs.db
 node_modules/
 *.psd
 *.tmp
+
+dist/
+artifacts/

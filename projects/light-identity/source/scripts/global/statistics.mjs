@@ -1,0 +1,20 @@
+export function dist(xs){const a=xs.filter(Number.isFinite).sort((a,b)=>a-b),n=a.length,q=p=>n?a[Math.round((n-1)*p)]:null;
+ const counts={};for(const v of a){const bucket=Math.floor(v/25)*25;counts[bucket]=(counts[bucket]??0)+1;}
+ return {n,mean:n?a.reduce((s,v)=>s+v,0)/n:null,median:q(.5),p10:q(.1),p25:q(.25),p75:q(.75),p90:q(.9),min:q(0),max:q(1),histogram25:counts,frequencies:new Set(a).size<=20?Object.fromEntries([...new Set(a)].map(v=>[v,a.filter(x=>x===v).length])):undefined};}
+const sum=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
+export function aggregate(runs){
+ const nights=[];
+ for(let k=1;k<=5;k++){
+  const ns=runs.flatMap(r=>r.global.nights.filter(n=>n.night===k)),cs=runs.flatMap(r=>r.cards.filter(c=>c.recruited.night===k));
+  const outcomes={},actions={};for(const n of ns){for(const [key,v]of Object.entries(n.outcomes))outcomes[key]=(outcomes[key]??0)+v;for(const [key,v]of Object.entries(n.actions))actions[key]=(actions[key]??0)+v;}
+  const score={};for(const label of ['本夜行动得分','保护结算','活动威胁生还','剩余钟声','剩余生命','清场奖励'])score[label]=dist(ns.map(n=>n.result?.lines.find(l=>l.label===label)?.amount));
+  score.kill=dist(ns.map(n=>n.scoreComponents.kill??0));score.recruit=dist(ns.map(n=>n.scoreComponents.recruit??0));
+  nights.push({night:k,reached:ns.length,reachRate:ns.length/runs.length,failed:ns.filter(n=>n.failed).length,censoredBeforeArrival:runs.length-ns.length,completed:ns.filter(n=>n.completed).length,health:dist(ns.map(n=>n.endHealth)),score:dist(ns.map(n=>n.result?.score)),scoreComponents:score,outcomes,actions,shortageRuns:ns.filter(n=>n.population<n.diagnostic?.populationTarget).length,
+   held:dist(ns.map(n=>n.held)),deck:dist(ns.map(n=>n.endDeck)),newCards:dist(runs.filter(r=>r.global.nights.some(n=>n.night===k)).map(r=>r.cards.filter(c=>c.recruited.night===k).length)),zones:Object.fromEntries(['hand','draw','discard','field'].map(z=>[z,dist(ns.map(n=>n.zones?.[z]))])),
+   stages:Object.fromEntries(['Base','R1','R2'].map(st=>[st,sum(ns,n=>n.stages[st])])),recruitedStages:Object.fromEntries([1,2,3].map(st=>[st,cs.filter(c=>c.stage===st).length])),advancedRecruits:cs.filter(c=>c.stage>1).length,advancedSeenRuns:ns.filter(n=>n.seenAdvanced>0).length,
+   drawDelay:dist(cs.map(c=>c.drawDelay)),effectiveDelay:dist(cs.map(c=>c.effectiveDelay)),undrawn:cs.filter(c=>!c.drawn).length,noContribution:cs.filter(c=>!c.effective).length,
+   clearRate:ns.length?ns.filter(n=>n.cleared).length/ns.length:null,remainingThreat:dist(ns.map(n=>n.remainingThreat)),inferredSafe:sum(ns,n=>n.inferredSafe),inferredThreat:sum(ns,n=>n.inferredThreat),informationUsed:sum(ns,n=>n.informationUsed),inspectionsAvoided:sum(ns,n=>n.inspectionsAvoided),fifoChanges:sum(ns,n=>n.fifoChanges),legalMean:sum(ns,n=>n.legalSum)/Math.max(1,sum(ns,n=>n.decisions)),capRestricted:sum(ns,n=>n.capRestricted),solverContradictions:sum(ns,n=>n.solverContradictions??0)});
+ }
+ const inv=runs.flatMap(r=>r.global.investments),returns=xs=>({invested:xs.length,withFutureNight:xs.filter(i=>i.futureNightAvailable).length,returned:xs.filter(i=>i.returned).length,recruited:xs.filter(i=>i.recruited).length,drawn:xs.filter(i=>i.drawn).length,effective:xs.filter(i=>i.effective).length,deathCensored:xs.filter(i=>i.censored&&i.stopReason==='death').length});
+ return {n:runs.length,completed:runs.filter(r=>r.nights[5]?.completed).length,failed:runs.filter(r=>r.outcome==='failed').length,failReasons:Object.fromEntries([...new Set(runs.map(r=>r.failureReason).filter(Boolean))].map(key=>[key,runs.filter(r=>r.failureReason===key).length])),score:dist(runs.map(r=>r.settledScore)),health:dist(runs.map(r=>r.health)),nights,returns:{all:returns(inv),player:returns(inv.filter(i=>i.player)),system:returns(inv.filter(i=>!i.player))},targetPreferences:{knownRecruitAttempts:sum(runs,r=>r.attempts.filter(a=>a.known!==null).length),unknownRecruitAttempts:sum(runs,r=>r.attempts.filter(a=>a.known===null).length),advancedRecruitCount:sum(runs,r=>r.cards.filter(c=>c.stage>1).length)},truncated:runs.filter(r=>r.truncated).length,capHits:sum(runs,r=>r.capHits)};
+}

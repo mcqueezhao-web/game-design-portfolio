@@ -1,0 +1,16 @@
+{
+  "name": "light-identity-web-demo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dev": "node scripts/server.mjs",
+    "check": "tsc --noEmit",
+    "simulate": "npm run build && node scripts/simulate-v2.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

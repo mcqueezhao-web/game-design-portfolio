@@ -1,0 +1,8 @@
+import { expansions } from '../content/expansions.js';
+export interface Preferences { animations:boolean; expandedHand:boolean; devMode:boolean; }
+const defaults:Preferences={animations:true,expandedHand:false,devMode:false};
+export function readPreferences():Preferences {try{return {...defaults,...JSON.parse(localStorage.getItem('light-identity-settings')??'{}')};}catch{return {...defaults};}}
+export function savePreferences(p:Preferences):void {try{localStorage.setItem('light-identity-settings',JSON.stringify(p));}catch{}}
+export function settingsMarkup(p:Preferences):string {
+ return `<div class="modal-backdrop"><section class="modal settings-modal"><button class="close" data-action="close" aria-label="关闭设置">×</button><span class="eyebrow">夜巡设置</span><h2>设置与扩展</h2><fieldset><legend>扩展内容 · 开局确定</legend>${expansions.map(e=>`<label><input type="checkbox" ${e.required?'checked':''} disabled data-expansion="${e.id}"> ${e.name}<small>${e.available?'已启用':'尚未接入'}</small></label>`).join('')}</fieldset><fieldset><legend>声音 · 占位</legend>${['主音量','音乐音量','音效音量'].map(name=>`<label>${name}<input type="range" min="0" max="100" value="70" disabled aria-label="${name}"><small>暂无音频</small></label>`).join('')}</fieldset><fieldset><legend>显示与操作</legend><label><input type="checkbox" data-preference="animations" ${p.animations?'checked':''}> 结算动画</label><label><input type="checkbox" data-preference="expandedHand" ${p.expandedHand?'checked':''}> 展开全部手牌</label><label><input type="checkbox" data-preference="devMode" ${p.devMode?'checked':''}> 开发者模式（顶栏显示「跳到白天 / 金币+100」）</label></fieldset><p>已实现的显示设置会保存在本机；扩展与声音占位项暂不可启用。</p><button data-action="close">返回</button></section></div>`;
+}

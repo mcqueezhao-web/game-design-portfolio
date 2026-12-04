@@ -1,0 +1,183 @@
+import { rules } from '../config/rules.js';
+import { people, personById, startingDeck } from '../content/cards.js';
+import { maps } from '../content/maps.js';
+import { random, shuffle } from './random.js';
+import { cardName, definition, legalTargets, returnWeight } from './queries.js';
+import type { Cell, Command, Effect, RunState, ScoreLine } from './types.js';
+
+export function note(s:RunState,text:string):void { s.log.push(text); if(s.log.length>150)s.log.shift(); }
+export function addCard(s:RunState,definitionId:string,personId?:string):string {
+  const id=`card-${s.nextId++}`;s.cards[id]={id,definitionId,personId};return id;
+}
+function remove(items:string[],id:string):void { const i=items.indexOf(id);if(i>=0)items.splice(i,1); }
+export function drawCards(s:RunState,count:number):void {
+  for(let i=0;i<count;i++) {
+    if(!s.draw.length&&s.discard.length) {s.draw.splice(0,0,...s.discard);s.discard=[];note(s,'候班队列按原顺序回库，没有洗牌。');}
+    const id=s.draw.shift();if(!id)break;s.hand.push(id);
+  }
+}
+function discardPlayed(s:RunState,id:string):void { remove(s.hand,id);s.discard.push(id); }
+function failIfNeeded(s:RunState):boolean {
+  if(s.health<=0) {s.health=0;s.phase={kind:'failed',reason:'生命耗尽'};note(s,'Run失败：生命耗尽。');return true;}
+  if(s.misKills>=rules.misKillLimit){s.phase={kind:'failed',reason:'误杀达到本夜阈值'};note(s,'Run失败：误杀达到阈值。');return true;}
+  return false;
+}
+function leave(s:RunState,c:Cell,reason:string):void {
+  c.present=false;c.leaveReason=reason;
+  const h=s.history[c.personId]!;
+  if(reason==='击杀')h.dead=true;
+  else {h.exits++;h.missed=0;h.tags.push(reason);}
+}
+export function startNight(s:RunState):void {
+  const config=rules.nights[s.night]!;
+  if(!maps[s.night]||maps[s.night]!.length!==config.people)throw new Error('关卡地图有效格数与人物配置不一致。');
+  if(config.threats<0||config.threats>config.people)throw new Error('关卡威胁数量配置无效。');
+  const pool=people.filter(p=>!s.history[p.id]!.dead);
+  if(pool.length<config.people)throw new Error('可刷新人物不足，请扩充人物池或调整地图规模。');
+  const picked:string[]=[];
+  while(picked.length<config.people) {
+    const available=pool.filter(p=>!picked.includes(p.id));
+    const total=available.reduce((a,p)=>a+returnWeight(s,p.id),0);
+    let roll=random(s)*total;
+    const p=available.find(p=>(roll-=returnWeight(s,p.id))<0)??available.at(-1)!;
+    picked.push(p.id);
+  }
+  for(const p of pool)if(s.history[p.id]!.exits>0)s.history[p.id]!.missed=picked.includes(p.id)?0:s.history[p.id]!.missed+1;
+  const threats=new Set(shuffle(picked,s).slice(0,config.threats));
+  s.board=maps[s.night]!.map(([x,y],i)=>({id:`cell-${x}-${y}`,x,y,personId:picked[i]!,identity:threats.has(picked[i]!)?'threat':'safe',known:null,present:true,marked:false,protected:false,leaveReason:null}));
+  for(const c of shuffle(s.board,s).slice(0,rules.initialClues))c.marked=true;
+  s.round=1;s.score=0;s.misKills=0;s.kills=0;s.lastResult=null;s.phase={kind:'playing'};
+  drawCards(s,rules.initial.drawPerRound);
+  note(s,`第${s.night+1}夜开始。显示两条区域线索，身份仍然隐藏。`);
+}
+export function newRun(seed=Date.now()>>>0):RunState {
+  const s:RunState={seed:seed>>>0,rng:seed>>>0,nextId:1,night:0,round:1,health:rules.initial.health,maxHealth:rules.initial.maxHealth,maxRounds:rules.initial.maxRounds,deckLimit:rules.initial.deckLimit,totalScore:0,score:0,misKills:0,kills:0,draw:[],hand:[],discard:[],field:[],cards:{},history:{},board:[],phase:{kind:'playing'},clueMode:rules.clueMode,log:[],results:[],lastResult:null,commands:[]};
+  for(const p of people)s.history[p.id]={dead:false,exits:0,missed:0,tags:[]};
+  s.draw=shuffle(startingDeck.map(id=>addCard(s,id)),s);startNight(s);return s;
+}
+type Handler=(s:RunState,cardId:string,targetId:string)=>void;
+const effects:Record<Effect,Handler>={
+  mark(s,id,target) {
+    const c=s.board.find(c=>c.id===target)!;
+    const def=definition(s,id);
+    for(const n of s.board)if(n===c||(def.markNeighbors&&Math.abs(n.x-c.x)<=1&&Math.abs(n.y-c.y)<=1))n.marked=true;
+    note(s,'区域线索已显示，人物身份未揭露。');
+  },
+  inspect(s,id,target) {
+    const c=s.board.find(c=>c.id===target)!;c.known=c.identity;
+    const def=definition(s,id);if(def.inspectAndMark)c.marked=true;
+    if(c.identity==='threat'&&def.bonusOnThreat)s.score+=def.bonusOnThreat;
+    note(s,`${personById[c.personId]!.name}的身份：${c.known==='safe'?'安全':'威胁'}。`);
+  },
+  kill(s,_id,target) {
+    const c=s.board.find(c=>c.id===target)!;c.known=c.identity;
+    if(c.identity==='threat'){s.score+=rules.score.killThreat;s.kills++;note(s,'击杀威胁，+10分。');}
+    else{s.score+=rules.score.killSafe;s.misKills++;note(s,'误杀安全人物，−15分。');}
+    leave(s,c,'击杀');
+  },
+  banish(s,_id,target) {
+    leave(s,s.board.find(c=>c.id===target)!,'驱逐');note(s,'人物已驱逐，相关线索实时更新；未来仍可能返场。');
+  },
+  recruit(s,id,target) {
+    const c=s.board.find(c=>c.id===target)!;c.known=c.identity;
+    if(c.identity==='threat'){s.health--;note(s,'招募失败：目标为威胁，受伤1点。');return;}
+    const def=definition(s,id);const p=personById[c.personId]!;
+    leave(s,c,'招募');s.score+=rules.score.recruitSafe;
+    const newId=addCard(s,p.cardId,p.id);
+    (def.recruitedToHand?s.hand:s.discard).push(newId);
+    drawCards(s,def.recruitDraw??0);
+    note(s,`招募${p.name}成功，+2分，获得人物卡。`);
+    if(Object.keys(s.cards).length>s.deckLimit)s.phase={kind:'retire',newCardId:newId};
+  },
+  protect(s,_id,target) {
+    s.board.find(c=>c.id===target)!.protected=true;note(s,'保护已承诺，夜末结算；本夜无法对该人物采取强制处理。');
+  },
+  schedule(s,_id,target) {
+    remove(s.hand,target);s.discard.unshift(target);drawCards(s,1);note(s,'另一张手牌已放到候班队列最前，抽1张。');
+  },
+};
+function settle(s:RunState):void {
+  const lines:ScoreLine[]=[{label:'本夜行动得分',amount:s.score}];
+  let protection=0;
+  for(const c of s.board)if(c.present&&c.protected){
+    c.known=c.identity;
+    if(c.identity==='safe'){leave(s,c,'保护');protection+=rules.score.protectSafe;}
+    else{s.health--;note(s,'保护失败：威胁造成1点伤害，仍留在棋盘。');}
+  }
+  s.score+=protection;lines.push({label:'安全保护',amount:protection});
+  // Fatal protection damage takes precedence over any score-based victory.
+  if(failIfNeeded(s))return;
+  const remaining=s.board.filter(c=>c.present&&c.identity==='threat').length;
+  lines.push({label:'活动威胁生还',amount:remaining*rules.score.survivingThreat},
+    {label:'剩余钟声',amount:(s.maxRounds-s.round)*rules.score.remainingRound},
+    {label:'剩余生命',amount:s.health*rules.score.remainingHealth},
+    {label:'清场奖励',amount:remaining===0?rules.score.clear:0});
+  s.score=lines.reduce((a,l)=>a+l.amount,0);s.totalScore+=s.score;
+  const target=rules.nights[s.night]!.targetScore;
+  s.lastResult={night:s.night+1,score:s.score,target,passed:!rules.scoreGateEnabled||s.score>=target,lines};
+  s.results.push(s.lastResult);s.phase={kind:'result'};note(s,`本夜结算：${s.score}分，门槛${target}分。`);
+}
+function completeDiscard(s:RunState,intent:'round'|'night'):void {
+  if(intent==='night'||s.round>=s.maxRounds){settle(s);return;}
+  s.round++;s.phase={kind:'playing'};drawCards(s,rules.initial.drawPerRound);note(s,`钟声响起，第${s.round}/${s.maxRounds}回合。`);
+}
+export function dispatch(state:RunState,command:Command):{state:RunState;error?:string} {
+  const s=structuredClone(state);
+  try {
+    const phase=s.phase;
+    switch(command.type) {
+      case 'play':
+        if(phase.kind!=='playing'||!s.hand.includes(command.cardId))throw new Error('当前不能打出这张牌。');
+        if(!legalTargets(s,command.cardId).length)throw new Error('这张牌当前没有合法目标。');
+        s.phase={kind:'target',cardId:command.cardId};break;
+      case 'target': {
+        if(phase.kind!=='target')throw new Error('请先选择要使用的卡牌。');
+        if(!legalTargets(s,phase.cardId).includes(command.targetId))throw new Error('目标不满足卡牌条件。');
+        const def=definition(s,phase.cardId);const name=cardName(s,phase.cardId);
+        // The played card leaves hand before extra draws; it joins FIFO only after resolution.
+        remove(s.hand,phase.cardId);s.phase={kind:'playing'};
+        effects[def.effect](s,phase.cardId,command.targetId);
+        s.discard.push(phase.cardId);note(s,`${name}结算完成，进入候班队列末尾。`);
+        failIfNeeded(s);break;
+      }
+      case 'cancel':
+        if(phase.kind!=='target')throw new Error('此阶段不能取消。');
+        s.phase={kind:'playing'};break;
+      case 'endRound':case 'endNight': {
+        if(phase.kind!=='playing')throw new Error('请先完成当前选择。');
+        const intent=command.type==='endRound'?'round':'night';
+        if(s.hand.length)s.phase={kind:'discard',intent,chosen:[]};else completeDiscard(s,intent);
+        break;
+      }
+      case 'discard':
+        if(phase.kind!=='discard'||!s.hand.includes(command.cardId))throw new Error('只能选择当前待弃手牌。');
+        discardPlayed(s,command.cardId);phase.chosen.push(command.cardId);
+        if(!s.hand.length)completeDiscard(s,phase.intent);break;
+      case 'retire':
+        if(phase.kind!=='retire'||command.cardId===phase.newCardId||!s.cards[command.cardId])throw new Error('请选择招募前已有的旧牌退役。');
+        note(s,`退役${cardName(s,command.cardId)}。`);
+        for(const zone of [s.hand,s.draw,s.discard,s.field])remove(zone,command.cardId);
+        delete s.cards[command.cardId];
+        if(Object.keys(s.cards).length<=s.deckLimit)s.phase={kind:'playing'};break;
+      case 'continue':
+        if(phase.kind!=='result'||!s.lastResult)throw new Error('当前没有可继续的结算。');
+        if(!s.lastResult.passed)s.phase={kind:'failed',reason:'当夜得分未达到门槛'};
+        else s.phase=s.night===rules.nights.length-1?{kind:'complete'}:{kind:'growth'};
+        break;
+      case 'grow':
+        if(phase.kind!=='growth')throw new Error('当前不能选择成长。');
+        if(command.choice==='deck')s.deckLimit++;
+        if(command.choice==='round')s.maxRounds++;
+        if(command.choice==='health'){s.maxHealth++;s.health=Math.min(s.maxHealth,s.health+1);}
+        s.night++;note(s,'成长已获得，生命与牌序继承至下一夜。');startNight(s);break;
+    }
+    assertInvariants(s);s.commands.push(structuredClone(command));return {state:s};
+  }catch(e){return {state,error:e instanceof Error?e.message:'操作失败'};}
+}
+export function assertInvariants(s:RunState):void {
+  const ids=[...s.hand,...s.draw,...s.discard,...s.field];
+  if(new Set(ids).size!==ids.length)throw new Error('内部错误：卡牌同时出现在多个牌区。');
+  if(ids.length!==Object.keys(s.cards).length||ids.some(id=>!s.cards[id]))throw new Error('内部错误：卡牌实例与牌区不一致。');
+  if(s.health<0||s.health>s.maxHealth)throw new Error('内部错误：生命越界。');
+  if(s.round<1||s.round>s.maxRounds)throw new Error('内部错误：钟声越界。');
+}

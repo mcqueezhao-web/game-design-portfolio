@@ -1,0 +1,17 @@
+{
+  "title": "P0 自然循环：D21/D23 规则变更后的可达性证据",
+  "date": "2026-10-25",
+  "previousLoop": {
+    "witness": "docs/Core_V2_Natural_Loop_Witness.json",
+    "status": "replay-invalid-under-D21-D23",
+    "reason": "旧见证循环的收益来自『招募安全 +5 且人物离场升级』；D23 改为『棋盘离场一律不升级』后，重放时状态键不再回到同一处，且部分动作在新规则下目标非法。"
+  },
+  "boundedSearch": {
+    "tool": "scripts/core-v2/loop-search.mjs",
+    "seeds": 400,
+    "maxSteps": 180,
+    "witnessFound": false,
+    "output": "advanced 0 probes 0；Uncertain: bounded search did not find a natural witness; not a proof of impossibility"
+  },
+  "note": "有界搜索找不到见证不等于数学上不可能。但相较旧版（Seed2 每 2 次出牌 +10 分、连续 10 轮不衰减），当前规则下的可复现自然循环已消失。若后续卡牌改动重新制造出自然循环，loop-search 会重新报出见证，届时按 P0 处理。"
+}

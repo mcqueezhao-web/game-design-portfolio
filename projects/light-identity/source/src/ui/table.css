@@ -1,0 +1,82 @@
+/* Game table geometry lives separately from surfaces and card typography. */
+.topbar { height:56px; padding:0 24px; }
+.table-layout { height:calc(100dvh - 56px); min-height:720px; padding:10px 24px 0; display:grid; grid-template-columns:100px minmax(0,1fr) 100px; grid-template-rows:52px minmax(260px,1fr) 135px 30px 215px; gap:8px 16px; min-width:900px; }
+.table-status { grid-column:1 / -1; display:flex; align-items:center; gap:20px; border-bottom:1px solid var(--line); padding:0 8px 8px; }
+.table-status h2 { font-size:16px; margin:0; white-space:nowrap; }
+.table-status .stat-grid { display:flex; flex-wrap:wrap; gap:10px 20px; margin:0; font-size:12px; }
+.table-status>small { margin-left:auto; color:var(--muted); white-space:nowrap; }
+.table-board { grid-column:1 / 3; grid-row:2; min-height:0; display:flex; flex-direction:column; }
+.table-board .board-header { margin:0; padding:0; }
+.table-board h1 { font-size:15px; }
+.table-board .note-tools { margin:4px 0; }
+.table-board .board-viewport { flex:1; min-height:0; height:auto; margin-top:3px; }
+.table-actions { grid-column:3; grid-row:2; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; padding-bottom:15px; }
+.table-actions button { font-size:11px; padding:10px 5px; }
+.table-field { grid-column:1 / -1; grid-row:3; min-width:0; padding:6px 8px; border-top:1px solid var(--line); background:#151a1f; border-radius:8px; }
+.table-field .zone-heading { margin:0 0 5px; font-size:11px; }
+.table-field .field-cards { display:flex; flex-wrap:nowrap; gap:10px; overflow-x:auto; overflow-y:hidden; margin:0; height:96px; align-items:center; }
+.table-field .playing-card { width:142px; min-width:142px; min-height:82px; height:88px; padding:5px 8px; display:grid; grid-template-columns:28px 1fr; grid-template-rows:18px 1fr 14px; gap:1px 5px; }
+.table-field .mini-art { grid-row:1 / 3; margin:0; height:45px; background:transparent; }
+.table-field .mini-art .occupation-icon { width:25px; height:25px; }
+.table-field .playing-card strong { grid-column:2; font-size:11px; }
+.table-field .mini-desc { grid-column:2; font-size:9px; line-height:1.2; overflow:hidden; }
+.table-field .card-foot { grid-column:1 / 3; font-size:8px; margin:0; }
+.table-field .card-foot .line-icon { width:11px; height:11px; }
+.table-field .mini-color { display:none; }
+.table-layout>.instruction { grid-row:4; grid-column:1 / -1; margin:0; padding:4px 8px; font-size:11px; }
+.table-draw { grid-column:1; grid-row:5; }
+.table-discard { grid-column:3; grid-row:5; }
+.table-layout>.pile { width:88px; height:115px; margin:25px auto 0; display:flex; justify-content:center; align-items:center; padding:12px; gap:8px; }
+.table-layout>.pile .line-icon { width:28px; height:28px; }
+.table-layout>.pile strong { font-size:27px; }
+.table-hand { grid-column:2; grid-row:5; min-width:0; background:transparent; border:0; padding:0; position:relative; }
+.table-hand .zone-heading { padding:0 8px; margin:0; height:25px; font-size:12px; }
+.table-hand .zone-heading button { font-size:10px; padding:3px 8px; }
+.table-hand .hand-cards { position:relative; display:block; height:190px; overflow:visible; margin:0; }
+.fan-slot { position:absolute; top:8px; left:50%; transform:translateX(calc(-50% + var(--x))) translateY(var(--rise)) rotate(var(--angle)); transform-origin:50% 100%; z-index:calc(10 + var(--order)); transition:transform .15s; }
+.fan-slot .playing-card { width:132px; min-height:145px; height:150px; padding:9px; }
+.fan-slot .mini-art { height:35px; }
+.fan-slot .mini-desc { line-height:1.4; font-size:10px; }
+.fan-slot:hover,.fan-slot:focus-within { transform:translateX(calc(-50% + var(--x))) translateY(-24px) rotate(0deg); z-index:100; }
+.fan-slot .playing-card:hover { transform:none; }
+.expanded-hand .hand-cards { display:flex; overflow-x:auto; overflow-y:hidden; gap:8px; padding:4px 5px; }
+.expanded-hand .fan-slot { position:relative; left:auto; top:0; flex-shrink:0; transform:none; z-index:auto; }
+.expanded-hand .fan-slot:hover { transform:none; }
+.empty-hand { text-align:center; padding-top:50px; }
+.stage-chip { position:absolute; right:5px; top:5px; font-size:10px; color:#d5e0eb; background:#11171bc9; border-radius:3px; padding:1px 4px; }
+.board-cell .stage-chip { right:auto; left:3px; top:auto; bottom:3px; font-size:8px; }
+.hover-detail { left:auto; right:20px; top:80px; transform:none; max-height:calc(100dvh - 100px); overflow-y:auto; z-index:140; }
+.detail-card { width:330px; }
+.detail-card .card-portrait { height:100px; }
+.detail-card .occupation-icon { width:58px; height:58px; }
+.stage-comparison { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:12px; }
+.stage-comparison section { padding:7px; border:1px solid #3b454f; border-radius:4px; font-size:9px; }
+.stage-comparison .current-stage { border-color:#cbd5df; background:#293540; }
+.stage-comparison p { font-size:9px; line-height:1.5; margin-top:6px; }
+.stage-comparison .rule-token { min-width:12px; padding:0; }
+.stage-comparison .rule-token .line-icon { width:12px; height:12px; }
+.settings-modal fieldset { border:1px solid var(--line); border-radius:6px; margin:16px 0; padding:12px; }
+.settings-modal legend { padding:0 8px; font-size:13px; }
+.settings-modal label { display:flex; align-items:center; gap:9px; margin:10px 0; font-size:12px; }
+.settings-modal input[type=range] { flex:1; }
+.settings-modal label small { margin-left:auto; color:var(--muted); }
+.expanded-log { font-size:12px; line-height:1.8; }
+[data-animations=off] * { transition:none!important; animation:none!important; }
+@media(min-height:950px) { .table-layout { grid-template-rows:52px minmax(300px,1fr) 145px 30px 215px; } }
+@media(max-width:1100px) { .table-layout { padding:8px 12px 0; gap:6px 10px; } .table-status { gap:10px; } .table-status>small { display:none; } .table-status .stat-grid { gap:10px; } }
+
+.symbol-reference { padding:12px 0; border-top:1px solid var(--line); }
+.symbol-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+.symbol-grid>div { display:flex; align-items:center; gap:8px; font-size:12px; }
+.symbol-grid .rule-token { width:30px; height:30px; color:#e4edf6; }
+.symbol-grid .line-icon { width:25px; height:25px; }
+.score-token { display:inline-flex; align-items:center; white-space:nowrap; }
+
+.board-cell.empty-cell{background:rgba(255,255,255,.015);border:1px dashed #3b434a;box-shadow:none;opacity:.75;cursor:grab}
+.empty-coordinate{font-size:10px;color:#626d76;position:absolute;bottom:5px;left:7px}
+.resistance{position:absolute;bottom:15px;right:3px;font-size:9px;color:#b4c7dc}
+.selection-order{position:absolute;right:5px;top:5px;background:#d6e0e9;color:#17212b;border-radius:50%;width:21px;height:21px;text-align:center;line-height:21px;z-index:3}
+
+/* Keep complete field effects, including score tokens, visible at table scale. */
+.table-field .playing-card{width:174px;min-width:174px;height:100px}
+.table-field .field-cards{height:108px}

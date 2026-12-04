@@ -1,0 +1,11 @@
+import { cp, mkdir } from 'node:fs/promises';
+await mkdir('dist', { recursive: true });
+await cp('index.html', 'dist/index.html');
+await cp('v3.html', 'dist/v3.html');
+await cp('src/ui/styles.css', 'dist/src/ui/styles.css');
+await cp('src/ui/theme.css', 'dist/src/ui/theme.css');
+await cp('src/ui/table.css', 'dist/src/ui/table.css');
+await cp('src/ui/ux.css', 'dist/src/ui/ux.css');
+await cp('src/ui/v3.css', 'dist/src/ui/v3.css');
+await cp('public', 'dist', { recursive: true });
+console.log('浏览器构建已生成：dist/');

@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { newRun,dispatch,drawCards,addCard,assertInvariants } from '../dist/src/core/engine.js';
+import { clue,legalTargets,publicBoard,returnWeight } from '../dist/src/core/queries.js';
+import { rules } from '../dist/src/config/rules.js';
+
+function act(s,c){const result=dispatch(s,c);assert.equal(result.error,undefined);return result.state;}
+function hand(s,defs){s.cards={};s.hand=[];s.draw=[];s.discard=[];s.field=[];for(const d of defs)s.hand.push(addCard(s,d));return s;}
+function play(s,effect,target){const id=s.hand.find(id=>s.cards[id].definitionId===effect);return act(act(s,{type:'play',cardId:id}),{type:'target',targetId:target});}
+function discardAll(s){while(s.phase.kind==='discard')s=act(s,{type:'discard',cardId:s.hand[0]});return s;}
+
+test('开局可复现，地图/身份数量正确，只有两条线索且无身份泄露',()=>{
+ const a=newRun(42),b=newRun(42);assert.deepEqual(a,b);assert.equal(a.board.length,12);assert.equal(a.board.filter(c=>c.identity==='threat').length,4);assert.equal(a.board.filter(c=>c.marked).length,2);assert.equal(a.hand.length,3);assert.equal(Object.keys(a.cards).length,8);
+ assert.ok(publicBoard(a).every(c=>!('identity'in c)&&c.known===null));
+});
+test('动态线索包含自身，威胁离场后减1且离场格线索保留',()=>{
+ let s=hand(newRun(3),['hunter']);s.board.forEach(c=>{c.identity='safe';c.marked=true;});const c=s.board[0];c.identity='threat';assert.equal(clue(s,c),1);s=play(s,'hunter',c.id);assert.equal(clue(s,s.board[0]),0);assert.equal(s.board[0].marked,true);assert.equal(s.board[0].known,'threat');assert.equal(s.history[c.personId].dead,true);
+});
+test('合法目标不依赖未知真实身份，查验与标记严格分工',()=>{
+ let s=hand(newRun(2),['detective','patrol','recruitment']);s.board.forEach(c=>c.marked=false);const id=s.hand[2];const before=legalTargets(s,id);s.board.forEach(c=>c.identity=c.identity==='safe'?'threat':'safe');assert.deepEqual(legalTargets(s,id),before);
+ const c=s.board[0];s=play(s,'detective',c.id);assert.equal(s.board[0].marked,false);assert.equal(s.board[0].known,c.identity);s=play(s,'patrol',s.board[1].id);assert.equal(s.board[1].known,null);assert.equal(s.board[1].marked,true);
+});
+test('取消和非法目标完全不消耗牌、不改变状态',()=>{
+ let s=hand(newRun(7),['execution']);const before=structuredClone(s);const failed=dispatch(s,{type:'play',cardId:s.hand[0]});assert.ok(failed.error);assert.deepEqual(failed.state,before);
+ s.board[0].known='threat';s.board[0].identity='threat';const initial=structuredClone(s);s=act(s,{type:'play',cardId:s.hand[0]});const invalid=dispatch(s,{type:'target',targetId:s.board[1].id});assert.ok(invalid.error);s=act(s,{type:'cancel'});assert.deepEqual({...s,commands:[]},initial);assert.equal(s.commands.length,2);
+});
+test('保护禁止强制操作但允许查验，夜末失败保护优先触发死亡',()=>{
+ let s=hand(newRun(9),['community','hunter','detective']);const c=s.board[0];c.identity='threat';s.health=1;s.score=1000;s=play(s,'community',c.id);assert.ok(!legalTargets(s,s.hand[0]).includes(c.id));assert.ok(legalTargets(s,s.hand[1]).includes(c.id));s=discardAll(act(s,{type:'endNight'}));assert.equal(s.phase.kind,'failed');assert.equal(s.health,0);assert.equal(s.board[0].present,true);
+});
+test('招募失败受伤留场；成功新卡进入队尾并增加返场权重',()=>{
+ let s=hand(newRun(11),['recruitment','recruitment']);const c=s.board[0];c.identity='threat';s=play(s,'recruitment',c.id);assert.equal(s.health,2);assert.equal(s.board[0].present,true);assert.equal(s.board[0].known,'threat');
+ s.board[1].identity='safe';const p=s.board[1].personId;s=play(s,'recruitment',s.board[1].id);assert.equal(s.board[1].present,false);assert.equal(s.score,2);assert.equal(s.cards[s.discard.at(-2)].personId,p);assert.equal(returnWeight(s,p),1.75);
+});
+test('超限招募强制退役旧牌，新牌不能抵消超限',()=>{
+ let s=hand(newRun(12),['recruitment']);s.deckLimit=1;s.board[0].identity='safe';s=play(s,'recruitment',s.board[0].id);assert.equal(s.phase.kind,'retire');const newId=s.phase.newCardId;const bad=dispatch(s,{type:'retire',cardId:newId});assert.ok(bad.error);const old=s.discard.find(id=>id!==newId);s=act(s,{type:'retire',cardId:old});assert.equal(Object.keys(s.cards).length,1);assert.equal(s.phase.kind,'playing');assert.equal(s.cards[newId].personId,s.board[0].personId);
+});
+test('FIFO跨堆抽取顺序稳定，调度已用牌在额外抽牌后才入队',()=>{
+ let s=hand(newRun(13),['patrol','detective','execution']);const [a,b,c]=s.hand;s.hand=[];s.draw=[a];s.discard=[b,c];drawCards(s,3);assert.deepEqual(s.hand,[a,b,c]);
+ s=hand(newRun(14),['dispatch','patrol']);const [schedule,other]=s.hand;s=act(act(s,{type:'play',cardId:schedule}),{type:'target',targetId:other});assert.deepEqual(s.hand,[other]);assert.deepEqual(s.discard,[schedule]);assertInvariants(s);
+});
+test('弃牌排序、六回合边界，结算不可重复',()=>{
+ let s=hand(newRun(15),['patrol','detective']);const [a,b]=s.hand;s=act(s,{type:'endRound'});s=act(s,{type:'discard',cardId:b});assert.equal(s.phase.kind,'discard');s=act(s,{type:'discard',cardId:a});assert.deepEqual(s.hand,[b,a]);assert.equal(s.round,2);
+ while(s.round<6)s=discardAll(act(s,{type:'endRound'}));assert.equal(s.phase.kind,'playing');s=discardAll(act(s,{type:'endRound'}));assert.equal(s.phase.kind,'result');assert.equal(s.lastResult.lines.find(l=>l.label==='剩余钟声').amount,0);const total=s.totalScore;const again=dispatch(s,{type:'endNight'});assert.ok(again.error);assert.equal(again.state.totalScore,total);
+});
+test('成长进入第二夜：生命不回满、牌序继承、死人不返场、每夜状态重置',()=>{
+ let s=hand(newRun(16),['patrol','detective']);s.health=2;s.history[s.board[0].personId].dead=true;const dead=s.board[0].personId;s.score=1000;s.misKills=2;s.board.forEach(c=>{c.identity='safe';});s=discardAll(act(s,{type:'endNight'}));const fifo=[...s.draw,...s.discard];s=act(s,{type:'continue'});s=act(s,{type:'grow',choice:'deck'});assert.equal(s.night,1);assert.equal(s.health,2);assert.equal(s.deckLimit,11);assert.equal(s.board.length,16);assert.ok(s.board.every(c=>c.personId!==dead));assert.equal(s.misKills,0);assert.deepEqual([...s.hand,...s.draw,...s.discard],fifo);assert.equal(s.board.filter(c=>c.marked).length,2);
+});
+test('安全保护得分、活动威胁惩罚、清场和当夜门槛独立于总分',()=>{
+ let s=hand(newRun(20),['community']);s.board.forEach(c=>c.identity='safe');s=play(s,'community',s.board[0].id);s=act(s,{type:'endNight'});assert.equal(s.score,6+50+30+20);assert.equal(s.lastResult.passed,true);assert.equal(s.board[0].present,false);assert.equal(s.history[s.board[0].personId].exits,1);
+ s=hand(newRun(21),[]);s.totalScore=9999;s.round=6;s=act(s,{type:'endNight'});assert.equal(s.lastResult.passed,false);s=act(s,{type:'continue'});assert.equal(s.phase.kind,'failed');
+});
+test('测试参数边界：误杀阈值立即失败，最大生命成长只恢复1点',()=>{
+ let s=hand(newRun(22),['hunter']);s.misKills=rules.misKillLimit-1;s.board[0].identity='safe';s=play(s,'hunter',s.board[0].id);assert.equal(s.phase.kind,'failed');
+ s=hand(newRun(23),[]);s.health=1;s.score=1000;s=act(s,{type:'endNight'});s=act(s,{type:'continue'});s=act(s,{type:'grow',choice:'health'});assert.equal(s.health,2);assert.equal(s.maxHealth,4);
+});
+test('公开操作记录可完整复现Run，不含未知身份字段',()=>{
+ let s=newRun(42);s=discardAll(act(s,{type:'endRound'}));
+ let replay=newRun(s.seed);for(const c of s.commands)replay=act(replay,c);assert.deepEqual(replay,s);
+ assert.ok(s.commands.every(c=>!('identity'in c)));
+});
+test('线索模式可以切换，助手的八邻标记范围保持独立',()=>{
+ let s=hand(newRun(24),['assistant']);s.clueMode='cross';s.board.forEach(c=>{c.identity='safe';c.marked=false;});
+ const center=s.board.find(c=>c.x===1&&c.y===1),diagonal=s.board.find(c=>c.x===2&&c.y===2);diagonal.identity='threat';
+ assert.equal(clue(s,center),0);s.clueMode='neighbors8';assert.equal(clue(s,center),1);s.clueMode='cross';
+ s=play(s,'assistant',center.id);assert.equal(s.board.find(c=>c.id===diagonal.id).marked,true);
+});
