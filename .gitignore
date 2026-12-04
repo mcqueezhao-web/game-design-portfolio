@@ -1,0 +1,7 @@
+Thumbs.db
+.DS_Store
+.env
+.env.*
+node_modules/
+*.psd
+*.tmp
